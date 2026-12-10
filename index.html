@@ -1241,29 +1241,29 @@
           display: none;
         }
 
-        /* 1->2 */
+        /* 1->2 连线严格限制在两卡之间的 80px 间隙内，避免压到卡片 */
         .roadmap-card:nth-child(1)::after {
           display: block;
           height: 4px;
-          width: 100px;
+          width: 80px;
           top: 50%;
-          right: -90px;
+          right: -80px;
           transform: translateY(-50%);
         }
         .roadmap-card:nth-child(1)::before {
           display: block;
           top: 50%;
-          right: -4px;
+          right: -10px;
           transform: translateY(-50%);
         }
 
-        /* 2->3 */
+        /* 2->3 垂直连线只覆盖 60px 行间距，避免侵入上下卡片 */
         .roadmap-card:nth-child(2)::after {
           display: block;
           width: 4px;
-          height: 100px;
+          height: 60px;
           left: 50%;
-          bottom: -80px;
+          bottom: -60px;
           transform: translateX(-50%);
           background: linear-gradient(
             180deg,
@@ -1276,25 +1276,25 @@
         }
         .roadmap-card:nth-child(2)::before {
           display: block;
-          bottom: -4px;
+          bottom: -10px;
           left: 50%;
           transform: translateX(-50%);
         }
 
-        /* 3->4 */
+        /* 3->4 连线严格限制在两卡之间的 80px 间隙内，避免压到卡片 */
         .roadmap-card:nth-child(3)::after {
           display: block;
           height: 4px;
-          width: 100px;
+          width: 80px;
           top: 50%;
-          left: -90px;
+          left: -80px;
           transform: translateY(-50%);
           animation-direction: reverse;
         }
         .roadmap-card:nth-child(3)::before {
           display: block;
           top: 50%;
-          left: -4px;
+          left: -10px;
           transform: translateY(-50%);
         }
       }
@@ -2183,10 +2183,10 @@
         <div class="roadmap-grid">
           <!-- 阶段一：当前/下个版本 -->
           <div class="roadmap-card">
-            <div class="status-dot pulsing"></div>
-            <span class="step-badge">已完成 - 2026 Q2</span>
+            <div class="status-dot"></div>
+            <span class="step-badge">已完成 - 2026 Q1</span>
             <!-- [占位符] 请在此处填写您下一个具体的开发计划 -->
-            <h3>V2.4+ 平台功能升级</h3>
+            <h3>商业版功能全面升级</h3>
             <p class="mode-text">
               <del>热点雷达</del>、<del>定时任务</del>、<del>批量生成</del>、<del>微信文库</del>、<del>手机智能体</del>、<del>去AI味</del>、<del>自动配图</del>、<del>专家赛道</del>、<del>图片/贴图消息</del>、<del>文案武库</del>。
             </p>
@@ -2194,7 +2194,7 @@
 
           <!-- 阶段二：短期计划 -->
           <div class="roadmap-card">
-            <div class="status-dot pulsing"></div>
+            <div class="status-dot"></div>
             <span class="step-badge">已完成 - 2026 Q3</span>
             <h3>跨平台矩阵引擎</h3>
             <p>
@@ -2204,8 +2204,8 @@
 
           <!-- 阶段三：中期愿景 -->
           <div class="roadmap-card active">
-            <div class="status-dot future"></div>
-            <span class="step-badge">规划中 - 2026 Q4</span>
+            <div class="status-dot pulsing"></div>
+            <span class="step-badge">开发中 - 2026 Q4</span>
             <h3>短剧与视听融合</h3>
             <p>
               从图文走向短剧与视听。规划中的能力包括<strong>AI 短剧剧本与分镜、AI 配音/声音克隆</strong>、文章转短视频脚本与
