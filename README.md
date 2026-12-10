@@ -409,3 +409,13 @@ uv pip install -r requirements.txt
 
 本条款不构成法律建议。如您不确定是否符合使用条件，请联系版权所有人进一步确认。
 ```
+
+## ⭐ 星标趋势
+
+<a href="https://www.star-history.com/#iniwap/AIWriteX&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=iniwap%2FAIWriteX&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=iniwap%2FAIWriteX&type=Date" />
+    <img alt="AIWriteX 星标趋势" src="https://api.star-history.com/svg?repos=iniwap%2FAIWriteX&type=Date" />
+  </picture>
+</a>
