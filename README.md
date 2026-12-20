@@ -293,6 +293,7 @@ uv pip install -r requirements.txt
 | 情感心理 | t1       | [点击预览](https://mp.weixin.qq.com/s/2j-C1tBWkpYIQhhR6tOwSg) | 情感故事与心理洞察 |
 | 娱乐八卦 | t1       | [点击预览](https://mp.weixin.qq.com/s/3YeEH2Nvhsw8JqHIV0tftQ) | 最新娱乐圈动态速递 |
 | 新闻时事 | t1       | [点击预览](https://mp.weixin.qq.com/s/M_l2LCJjiGmCWRvSm7lYvA) | 全球热点与时事分析 |
+| 为你的 Mac 和 AI Agent 打造的本地照相记忆桌面应用。 | ReMynd | [remyndai.com](https://remyndai.com) | - |
 
 ### 全自动发文效果预览
 
