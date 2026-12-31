@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AIWriteX 历史下载</title>
+    <title>AIWriteX 历史下载与版本更新日志</title>
     <meta
       name="description"
-      content="AIWriteX 历史版本下载列表，从 GitHub Releases 获取 Windows 与 macOS 安装包，仅展示 v2.4.1 及之后版本。"
+      content="AIWriteX 历史版本下载与更新日志。提供 Windows 与 macOS 安装包，可查看每个版本的发布说明。"
     />
     <meta name="theme-color" content="#6366f1" />
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
@@ -121,28 +121,89 @@
         line-height: 1.9;
       }
 
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .pill {
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: #e2e8f0;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        background: rgba(30, 41, 59, 0.65);
+      }
+
       .card {
         margin-top: 22px;
         padding: 26px;
+      }
+
+      .list-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
       }
 
       .status {
         margin: 0;
         color: var(--muted);
         line-height: 1.9;
+        font-size: 14px;
+      }
+
+      .ghost-btn {
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        background: rgba(30, 41, 59, 0.55);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .ghost-btn:hover {
+        border-color: rgba(139, 92, 246, 0.5);
+        color: #ddd6fe;
+        background: rgba(91, 33, 182, 0.22);
+      }
+
+      .ghost-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
       }
 
       .release-list {
         display: grid;
-        gap: 16px;
+        gap: 14px;
         margin-top: 18px;
       }
 
       .release-card {
         border: 1px solid rgba(148, 163, 184, 0.18);
         border-radius: 22px;
-        padding: 18px;
         background: rgba(15, 23, 42, 0.62);
+        overflow: hidden;
+        transition: 0.22s ease;
+      }
+
+      .release-card.open {
+        border-color: rgba(139, 92, 246, 0.42);
+        background: rgba(15, 23, 42, 0.8);
+      }
+
+      .release-heading {
+        margin: 0;
+        font-size: inherit;
+        font-weight: inherit;
       }
 
       .release-head {
@@ -150,11 +211,72 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 14px;
+        width: 100%;
+        padding: 18px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
       }
 
-      .release-title {
-        margin: 0;
+      .release-head:hover {
+        background: rgba(30, 41, 59, 0.42);
+      }
+
+      .release-head:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -3px;
+        border-radius: 20px;
+      }
+
+      .release-id {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .release-tag {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        background: rgba(91, 33, 182, 0.18);
+        color: #c4b5fd;
+        font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+        font-size: 13px;
+      }
+
+      .release-name {
         font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+
+      .release-badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.95), rgba(20, 184, 166, 0.9));
+        color: #04121a;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .release-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+      }
+
+      .release-count {
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
       }
 
       .release-date {
@@ -163,11 +285,24 @@
         white-space: nowrap;
       }
 
+      .release-caret {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        color: var(--muted);
+        transition: transform 0.28s ease;
+      }
+
+      .release-card.open .release-caret {
+        transform: rotate(180deg);
+        color: #c4b5fd;
+      }
+
       .asset-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
-        margin-top: 16px;
+        padding: 0 18px 18px;
       }
 
       .download-btn {
@@ -180,6 +315,8 @@
         color: #fff;
         font-weight: 700;
         text-decoration: none;
+        /* 无 href 的 <a> 不会被当作链接, 需显式给出可点击手型。 */
+        cursor: pointer;
         border: 1px solid rgba(139, 92, 246, 0.35);
         background: linear-gradient(135deg, rgba(139, 92, 246, 0.95), rgba(79, 70, 229, 0.9));
         box-shadow: 0 14px 34px rgba(79, 70, 229, 0.22);
@@ -197,6 +334,11 @@
         box-shadow: 0 14px 34px rgba(20, 184, 166, 0.18);
       }
 
+      .download-btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
       .download-btn.disabled {
         cursor: not-allowed;
         color: var(--muted);
@@ -209,6 +351,222 @@
       .download-btn.disabled:hover {
         transform: none;
         box-shadow: none;
+      }
+
+      .notes-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease;
+      }
+
+      .release-card.open .notes-panel {
+        grid-template-rows: 1fr;
+      }
+
+      .notes-inner {
+        min-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        transition: visibility 0s linear 0.3s;
+      }
+
+      .release-card.open .notes-inner {
+        visibility: visible;
+        transition-delay: 0s;
+      }
+
+      .notes-body {
+        padding: 18px 20px 20px;
+      }
+
+      /* 更新日志正文（Markdown 渲染结果） */
+      .md {
+        color: #cbd5e1;
+        font-size: 14.5px;
+        line-height: 1.95;
+      }
+
+      .md p {
+        margin: 0 0 12px;
+      }
+
+      .md .md-h {
+        position: relative;
+        margin: 22px 0 10px;
+        padding-left: 12px;
+        color: #f1f5f9;
+        font-size: 17px;
+        line-height: 1.6;
+        letter-spacing: -0.01em;
+      }
+
+      .md .md-h:first-child {
+        margin-top: 0;
+      }
+
+      .md .md-h::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5em;
+        width: 4px;
+        height: 1em;
+        border-radius: 4px;
+        background: linear-gradient(180deg, var(--accent), #4f46e5);
+      }
+
+      .md .md-h.md-h3 {
+        font-size: 15.5px;
+      }
+
+      .md .md-h.md-h4 {
+        font-size: 14.5px;
+        color: #e2e8f0;
+      }
+
+      .md .md-h.is-plan {
+        color: #a5b4fc;
+        font-size: 15px;
+      }
+
+      .md .md-h.is-plan::before {
+        background: rgba(148, 163, 184, 0.45);
+      }
+
+      .md-list {
+        display: grid;
+        gap: 7px;
+        margin: 0 0 14px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .md-list.md-ol {
+        gap: 5px;
+        padding-left: 22px;
+        list-style: decimal outside;
+      }
+
+      .md-list.md-ol > li {
+        padding-left: 2px;
+      }
+
+      .md-list.md-ol > li::before {
+        display: none;
+      }
+
+      .md-list > li {
+        position: relative;
+        padding-left: 18px;
+      }
+
+      .md-list > li::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 0.85em;
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(139, 92, 246, 0.75);
+      }
+
+      .md-list > li.is-sub {
+        margin-left: 18px;
+      }
+
+      .md-list > li.is-sub::before {
+        width: 5px;
+        height: 5px;
+        background: rgba(148, 163, 184, 0.6);
+      }
+
+      .md strong {
+        color: #f8fafc;
+      }
+
+      .md code {
+        padding: 1px 6px;
+        border-radius: 6px;
+        border: 1px solid rgba(139, 92, 246, 0.24);
+        background: rgba(91, 33, 182, 0.18);
+        color: #ddd6fe;
+        font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+        font-size: 0.9em;
+      }
+
+      .md-code {
+        margin: 0 0 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(2, 6, 23, 0.7);
+        overflow: auto;
+      }
+
+      .md-code code {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #a5b4fc;
+        white-space: pre;
+      }
+
+      .md blockquote {
+        margin: 0 0 14px;
+        padding: 12px 16px;
+        border-left: 3px solid rgba(139, 92, 246, 0.5);
+        border-radius: 0 14px 14px 0;
+        background: rgba(91, 33, 182, 0.12);
+        color: var(--muted);
+      }
+
+      .md blockquote p {
+        margin: 0;
+      }
+
+      .md a {
+        color: #c4b5fd;
+        text-decoration: none;
+        border-bottom: 1px dashed rgba(196, 181, 253, 0.5);
+      }
+
+      .md-empty {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.9;
+      }
+
+      .skeleton-card {
+        display: grid;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid rgba(148, 163, 184, 0.14);
+        border-radius: 22px;
+        background: rgba(15, 23, 42, 0.45);
+      }
+
+      .skeleton-line {
+        height: 14px;
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(148, 163, 184, 0.16),
+          rgba(148, 163, 184, 0.05),
+          rgba(148, 163, 184, 0.16)
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.4s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: -100% 0;
+        }
       }
 
       .modal-overlay {
@@ -278,9 +636,26 @@
       }
 
       .error {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
         color: #fecdd3;
         border: 1px solid rgba(251, 113, 133, 0.22);
         background: rgba(251, 113, 133, 0.08);
+      }
+
+      .error .ghost-btn {
+        color: #fecdd3;
+        border-color: rgba(251, 113, 133, 0.32);
+        background: rgba(251, 113, 133, 0.1);
+      }
+
+      .error .ghost-btn:hover {
+        color: #ffe4e6;
+        border-color: rgba(251, 113, 133, 0.55);
+        background: rgba(251, 113, 133, 0.18);
       }
 
       .footer {
@@ -289,6 +664,7 @@
         color: var(--muted);
         font-size: 13px;
         text-align: center;
+        line-height: 1.9;
       }
 
       a {
@@ -307,7 +683,13 @@
         }
 
         .release-head {
-          display: grid;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .release-meta {
+          justify-content: space-between;
         }
 
         .release-date {
@@ -316,6 +698,23 @@
 
         .download-btn {
           flex: 1 1 100%;
+        }
+
+        .notes-body {
+          padding: 16px 16px 18px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
         }
       }
     </style>
@@ -326,11 +725,19 @@
         <section class="hero">
           <span class="eyebrow">AIWriteX Release Archive</span>
           <h1>历史下载</h1>
-          <p class="summary">本页提供 AIWriteX 历史版本下载。</p>
+          <p class="summary">本页提供 AIWriteX 历史版本下载与更新日志。</p>
+          <div class="pill-list">
+            <span class="pill">Windows 安装包</span>
+            <span class="pill">macOS 安装包</span>
+            <span class="pill" id="minVersionPill">v2.4.1 起收录</span>
+          </div>
         </section>
 
         <section class="card" aria-label="历史下载列表">
-          <p class="status" id="status">正在获取历史版本...</p>
+          <div class="list-toolbar">
+            <p class="status" id="status">正在获取历史版本...</p>
+            <button class="ghost-btn" id="toggleAll" type="button" hidden>展开全部</button>
+          </div>
           <div class="release-list" id="releaseList"></div>
         </section>
 
@@ -350,13 +757,30 @@
     </div>
 
     <script>
-      const MIN_VERSION = '1.0.0';
-      const RELEASES_API = 'https://api.github.com/repos/iniwap/AIWriteX/releases';
+      const MIN_VERSION = '2.4.1';
+      const RELEASES_API = 'https://api.github.com/repos/iniwap/AIWriteX/releases?per_page=100';
+
       const statusEl = document.getElementById('status');
       const releaseListEl = document.getElementById('releaseList');
+      const toggleAllBtn = document.getElementById('toggleAll');
+      // 收录下限只维护 MIN_VERSION 一处，文案跟随它走。
+      document.getElementById('minVersionPill').textContent = `v${MIN_VERSION} 起收录`;
+
+      const HTML_ESCAPES = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      };
+
+      const STANDARD_ASSETS = {
+        windows: 'aiwritex_setup.exe',
+        mac: 'aiwritex_setup.dmg',
+      };
 
       function parseVersion(tagName) {
-        const match = tagName.match(/v?(\d+)\.(\d+)\.(\d+)/i);
+        const match = String(tagName || '').match(/v?(\d+)\.(\d+)\.(\d+)/i);
         return match ? match.slice(1).map(Number) : null;
       }
 
@@ -369,21 +793,221 @@
         return 0;
       }
 
-      const STANDARD_ASSETS = {
-        windows: 'aiwritex_setup.exe',
-        mac: 'aiwritex_setup.dmg',
-      };
-
       function findAsset(assets, type) {
         return assets.find((asset) => asset.name.toLowerCase() === STANDARD_ASSETS[type]);
       }
 
       function formatDate(value) {
+        if (!value) {
+          return '';
+        }
         return new Intl.DateTimeFormat('zh-CN', {
           year: 'numeric',
           month: '2-digit',
           day: '2-digit',
         }).format(new Date(value));
+      }
+
+      // 发布标题形如 “V2.5.7 - 千面造型馆”，拆成版本徽章与功能名两段展示。
+      function splitReleaseTitle(release) {
+        const raw = String(release.name || '').trim() || String(release.tag_name || '').trim();
+        const tag = String(release.tag_name || raw).toUpperCase();
+        const match = raw.match(/^(v?\d+(?:\.\d+)*)\s*[-－—–]+\s*(.*)$/i);
+        if (match && match[2].trim()) {
+          return { tag: match[1].toUpperCase(), label: match[2].trim() };
+        }
+        return { tag, label: raw.replace(/^(v?\d+(?:\.\d+)*)\s*[-－—–]?\s*/i, '').trim() };
+      }
+
+      function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch]);
+      }
+
+      // 行内 Markdown：先摘出 code span，避免其内容被后续规则改写。
+      function renderInline(text) {
+        const stash = [];
+        let html = escapeHtml(text);
+        html = html.replace(/`([^`]+)`/g, (match, code) => {
+          stash.push(code);
+          return '\u0000' + (stash.length - 1) + '\u0000';
+        });
+        html = html.replace(/!\[([^\]]*)\]\([^)]*\)/g, (match, alt) => alt || '图片');
+        html = html.replace(/\[([^\]]+)\]\(([^)\s]+)[^)\s]*\)/g, (match, label, href) => {
+          if (!/^https?:\/\//i.test(href)) {
+            return label;
+          }
+          // 日志正文里指向代码托管站的链接只留文字，不在界面上暴露来源。
+          if (/github\.com/i.test(href)) {
+            return label;
+          }
+          return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+        });
+        html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        html = html.replace(/(^|[^*\d])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+        return html.replace(
+          /\u0000(\d+)\u0000/g,
+          (match, index) => `<code>${stash[Number(index)]}</code>`,
+        );
+      }
+
+      function headingHtml(level, rawText) {
+        const text = rawText.trim();
+        const tag = level <= 2 ? 'h4' : level === 3 ? 'h5' : 'h6';
+        const sizeClass = level <= 2 ? 'md-h' : level === 3 ? 'md-h md-h3' : 'md-h md-h4';
+        const planClass = /计划|后续|路线图|roadmap/i.test(text) ? ' is-plan' : '';
+        return `<${tag} class="${sizeClass}${planClass}">${renderInline(text)}</${tag}>`;
+      }
+
+      // 面板标题已是“更新日志”，正文首行的同名标题属于重复信息，去掉。
+      function normalizeNotes(body) {
+        const lines = String(body || '')
+          .replace(/\r\n?/g, '\n')
+          .replace(/^\s+/, '')
+          .split('\n');
+        if (/^(#{1,6}\s*)?(更新日志|更新说明|更新内容|changelog)/i.test((lines[0] || '').trim())) {
+          lines.shift();
+        }
+        return lines.join('\n');
+      }
+
+      // 站点不引入外部 Markdown 库，这里做一层受控解析：所有文本先转义再拼标签。
+      function renderMarkdown(source) {
+        const lines = normalizeNotes(source).split('\n');
+        const out = [];
+        let listTag = null;
+        let li = null;
+        let para = [];
+        let quote = [];
+        let fence = null;
+
+        const closeLi = () => {
+          if (!li) {
+            return;
+          }
+          const attrs = li.sub ? ' class="is-sub"' : '';
+          out.push(`<li${attrs}>${li.parts.map(renderInline).join('<br>')}</li>`);
+          li = null;
+        };
+        const closeList = () => {
+          closeLi();
+          if (listTag) {
+            out.push(`</${listTag}>`);
+            listTag = null;
+          }
+        };
+        const flushPara = () => {
+          if (!para.length) {
+            return;
+          }
+          out.push(`<p>${renderInline(para.join(' '))}</p>`);
+          para = [];
+        };
+        const flushQuote = () => {
+          if (!quote.length) {
+            return;
+          }
+          out.push(
+            `<blockquote>${quote.map((line) => `<p>${renderInline(line)}</p>`).join('')}</blockquote>`,
+          );
+          quote = [];
+        };
+        const flushAll = () => {
+          flushPara();
+          flushQuote();
+          closeList();
+        };
+
+        for (const raw of lines) {
+          const text = raw.replace(/\s+$/, '').trim();
+
+          if (fence) {
+            if (text.startsWith('```')) {
+              out.push(`<pre class="md-code"><code>${escapeHtml(fence.join('\n'))}</code></pre>`);
+              fence = null;
+            } else {
+              fence.push(raw);
+            }
+            continue;
+          }
+          if (text.startsWith('```')) {
+            flushAll();
+            fence = [];
+            continue;
+          }
+          if (!text) {
+            flushAll();
+            continue;
+          }
+
+          const heading = text.match(/^(#{1,6})\s*(.+?)\s*#*$/);
+          if (heading) {
+            flushAll();
+            out.push(headingHtml(heading[1].length, heading[2]));
+            continue;
+          }
+          if (/^(-{3,}|\*{3,}|_{3,})$/.test(text)) {
+            flushAll();
+            continue;
+          }
+
+          const quoted = text.match(/^>\s?(.*)$/);
+          if (quoted) {
+            flushPara();
+            closeList();
+            quote.push(quoted[1]);
+            continue;
+          }
+          flushQuote();
+
+          const bullet = text.match(/^([-*+]|\d+[.)])\s+(.+)$/);
+          if (bullet) {
+            flushPara();
+            const tag = /\d/.test(bullet[1]) ? 'ol' : 'ul';
+            if (listTag && listTag !== tag) {
+              closeList();
+            }
+            if (!listTag) {
+              out.push(`<${tag} class="md-list ${tag === 'ol' ? 'md-ol' : 'md-ul'}">`);
+              listTag = tag;
+            }
+            closeLi();
+            li = { parts: [bullet[2]], sub: /^\s{2,}/.test(raw) };
+            continue;
+          }
+
+          if (li) {
+            li.parts.push(text);
+            continue;
+          }
+          para.push(text);
+        }
+
+        flushAll();
+        if (fence) {
+          out.push(`<pre class="md-code"><code>${escapeHtml(fence.join('\n'))}</code></pre>`);
+        }
+        return out.join('');
+      }
+
+      function countChanges(body) {
+        return normalizeNotes(body)
+          .split('\n')
+          .filter((line) => /^\s*([-*+]|\d+[.)])\s+\S/.test(line)).length;
+      }
+
+      function createCaret() {
+        const caret = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        caret.setAttribute('class', 'release-caret');
+        caret.setAttribute('viewBox', '0 0 24 24');
+        caret.setAttribute('fill', 'none');
+        caret.setAttribute('stroke', 'currentColor');
+        caret.setAttribute('stroke-width', '2.4');
+        caret.setAttribute('stroke-linecap', 'round');
+        caret.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M6 9l6 6 6-6');
+        caret.append(path);
+        return caret;
       }
 
       function createDownloadLink(asset, label, className = '') {
@@ -404,9 +1028,147 @@
         return link;
       }
 
+      function buildCard(entry, index) {
+        const card = document.createElement('article');
+        card.className = 'release-card';
+        card.dataset.tag = entry.tag;
+
+        const notesId = `release-notes-${index}`;
+        const heading = document.createElement('h2');
+        heading.className = 'release-heading';
+
+        const head = document.createElement('button');
+        head.type = 'button';
+        head.className = 'release-head';
+        head.setAttribute('aria-expanded', 'false');
+        head.setAttribute('aria-controls', notesId);
+
+        const idWrap = document.createElement('span');
+        idWrap.className = 'release-id';
+        const tagEl = document.createElement('span');
+        tagEl.className = 'release-tag';
+        tagEl.textContent = entry.tag;
+        const nameEl = document.createElement('span');
+        nameEl.className = 'release-name';
+        nameEl.textContent = entry.label || '版本发布';
+        idWrap.append(tagEl, nameEl);
+        if (index === 0) {
+          const badge = document.createElement('span');
+          badge.className = 'release-badge';
+          badge.textContent = '最新';
+          idWrap.append(badge);
+        }
+
+        const meta = document.createElement('span');
+        meta.className = 'release-meta';
+        if (entry.count) {
+          const count = document.createElement('span');
+          count.className = 'release-count';
+          count.textContent = `${entry.count} 项更新`;
+          meta.append(count);
+        }
+        const date = document.createElement('span');
+        date.className = 'release-date';
+        date.textContent = formatDate(entry.release.published_at || entry.release.created_at);
+        meta.append(date, createCaret());
+
+        head.append(idWrap, meta);
+        heading.append(head);
+
+        const actions = document.createElement('div');
+        actions.className = 'asset-actions';
+        actions.append(
+          createDownloadLink(entry.windowsAsset, 'Windows 版'),
+          createDownloadLink(entry.macAsset, 'macOS 版', 'mac'),
+        );
+
+        const panel = document.createElement('div');
+        panel.className = 'notes-panel';
+        panel.id = notesId;
+        const inner = document.createElement('div');
+        inner.className = 'notes-inner';
+
+        const notes = renderMarkdown(entry.release.body);
+        const bodyEl = document.createElement('div');
+        if (notes.trim()) {
+          bodyEl.className = 'notes-body md';
+          bodyEl.innerHTML = notes;
+        } else {
+          bodyEl.className = 'notes-body md-empty';
+          bodyEl.textContent = '本次发布未记录更新日志。';
+        }
+
+        inner.append(bodyEl);
+        panel.append(inner);
+
+        card.append(heading, actions, panel);
+        head.addEventListener('click', () => toggleCard(card));
+        return card;
+      }
+
+      function syncHash(card, open) {
+        const tag = card.dataset.tag || '';
+        const current = decodeURIComponent(location.hash || '').replace(/^#/, '');
+        try {
+          if (open && current !== tag) {
+            history.replaceState(null, '', `#${tag}`);
+          } else if (!open && current === tag) {
+            history.replaceState(null, '', location.pathname + location.search);
+          }
+        } catch (error) {
+          // file:// 等场景下 replaceState 不可用，忽略即可。
+        }
+      }
+
+      function updateToggleAll() {
+        const cards = Array.from(releaseListEl.querySelectorAll('.release-card'));
+        if (!cards.length) {
+          toggleAllBtn.hidden = true;
+          return;
+        }
+        const allOpen = cards.every((card) => card.classList.contains('open'));
+        toggleAllBtn.hidden = false;
+        toggleAllBtn.textContent = allOpen ? '收起全部' : '展开全部';
+        toggleAllBtn.dataset.allOpen = allOpen ? '1' : '0';
+      }
+
+      function toggleCard(card, force) {
+        const open = typeof force === 'boolean' ? force : !card.classList.contains('open');
+        card.classList.toggle('open', open);
+        card.querySelector('.release-head').setAttribute('aria-expanded', open ? 'true' : 'false');
+        syncHash(card, open);
+        updateToggleAll();
+      }
+
+      toggleAllBtn.addEventListener('click', () => {
+        const open = toggleAllBtn.dataset.allOpen !== '1';
+        releaseListEl.querySelectorAll('.release-card').forEach((card) => {
+          card.classList.toggle('open', open);
+          card
+            .querySelector('.release-head')
+            .setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        updateToggleAll();
+      });
+
+      function applyHashSelection() {
+        const tag = decodeURIComponent(location.hash || '')
+          .replace(/^#/, '')
+          .trim();
+        if (!tag || typeof CSS === 'undefined' || !CSS.escape) {
+          return;
+        }
+        const card = releaseListEl.querySelector(`.release-card[data-tag="${CSS.escape(tag)}"]`);
+        if (!card) {
+          return;
+        }
+        toggleCard(card, true);
+        card.scrollIntoView({ block: 'center' });
+      }
+
       function renderReleases(releases) {
         const minVersion = parseVersion(MIN_VERSION);
-        const visibleReleases = releases
+        const visibleReleases = (Array.isArray(releases) ? releases : [])
           .map((release) => ({
             release,
             version: parseVersion(release.tag_name || release.name || ''),
@@ -418,46 +1180,41 @@
             return (
               item.version && compareVersion(item.version, minVersion) >= 0 && !item.release.draft
             );
-          });
+          })
+          .sort((a, b) => compareVersion(b.version, a.version));
 
-        statusEl.textContent = '';
+        releaseListEl.innerHTML = '';
 
         if (!visibleReleases.length) {
+          statusEl.textContent = '';
           releaseListEl.innerHTML = '<div class="empty">暂无可展示的历史版本。</div>';
+          updateToggleAll();
           return;
         }
 
         const fragment = document.createDocumentFragment();
 
-        visibleReleases.forEach(({ release, windowsAsset, macAsset }) => {
-          const card = document.createElement('article');
-          card.className = 'release-card';
-
-          const head = document.createElement('div');
-          head.className = 'release-head';
-
-          const title = document.createElement('h2');
-          title.className = 'release-title';
-          title.textContent = release.name || release.tag_name;
-
-          const date = document.createElement('span');
-          date.className = 'release-date';
-          date.textContent = formatDate(release.published_at || release.created_at);
-
-          head.append(title, date);
-
-          const actions = document.createElement('div');
-          actions.className = 'asset-actions';
-          actions.append(
-            createDownloadLink(windowsAsset, 'Windows 版'),
-            createDownloadLink(macAsset, 'macOS 版', 'mac'),
+        visibleReleases.forEach((item, index) => {
+          const title = splitReleaseTitle(item.release);
+          fragment.append(
+            buildCard(
+              {
+                release: item.release,
+                tag: title.tag,
+                label: title.label,
+                count: countChanges(item.release.body),
+                windowsAsset: item.windowsAsset,
+                macAsset: item.macAsset,
+              },
+              index,
+            ),
           );
-
-          card.append(head, actions);
-          fragment.append(card);
         });
 
         releaseListEl.append(fragment);
+        statusEl.textContent = `共 ${visibleReleases.length} 个历史版本`;
+        updateToggleAll();
+        applyHashSelection();
       }
 
       const unavailableModal = document.getElementById('unavailableModal');
@@ -509,19 +1266,57 @@
         activateLink(link);
       });
 
-      fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } })
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error('GitHub Releases 获取失败');
-          }
-          return response.json();
+      function renderSkeleton() {
+        statusEl.textContent = '正在获取历史版本...';
+        toggleAllBtn.hidden = true;
+        releaseListEl.innerHTML = Array.from({ length: 3 })
+          .map(
+            () =>
+              '<div class="skeleton-card">' +
+              '<span class="skeleton-line" style="width:42%"></span>' +
+              '<span class="skeleton-line" style="width:74%"></span>' +
+              '<span class="skeleton-line" style="width:30%"></span>' +
+              '</div>',
+          )
+          .join('');
+      }
+
+      function renderError() {
+        statusEl.textContent = '';
+        releaseListEl.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'error';
+        const tip = document.createElement('span');
+        tip.textContent = '历史下载列表暂时无法加载，请检查网络后重试。';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'ghost-btn';
+        retry.textContent = '重新加载';
+        retry.addEventListener('click', loadReleases);
+        box.append(tip, retry);
+        releaseListEl.append(box);
+      }
+
+      function loadReleases() {
+        renderSkeleton();
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        fetch(RELEASES_API, {
+          headers: { Accept: 'application/vnd.github+json' },
+          signal: controller.signal,
         })
-        .then(renderReleases)
-        .catch(() => {
-          statusEl.textContent = '';
-          releaseListEl.innerHTML =
-            '<div class="error">历史下载列表暂时无法加载，请稍后刷新页面重试。</div>';
-        });
+          .then((response) => {
+            if (!response.ok) {
+              throw new Error('版本记录获取失败');
+            }
+            return response.json();
+          })
+          .then(renderReleases)
+          .catch(renderError)
+          .finally(() => clearTimeout(timer));
+      }
+
+      loadReleases();
     </script>
   </body>
 </html>
