@@ -305,7 +305,7 @@
           </div>
           <div class="w-px h-10 bg-gray-200"></div>
           <div>
-            <span class="block text-3xl font-bold mb-1 text-gray-800 dark:text-gray-200">17</span
+            <span class="block text-3xl font-bold mb-1 text-gray-800 dark:text-gray-200">16</span
             ><span class="text-gray-400 text-sm">专家赛道</span>
           </div>
           <div class="w-px h-10 bg-gray-200"></div>
@@ -315,7 +315,7 @@
           </div>
           <div class="w-px h-10 bg-gray-200"></div>
           <div>
-            <span class="block text-3xl font-bold mb-1 text-gray-800 dark:text-gray-200">20</span
+            <span class="block text-3xl font-bold mb-1 text-gray-800 dark:text-gray-200">24</span
             ><span class="text-gray-400 text-sm">内置文案场景</span>
           </div>
         </div>
@@ -414,14 +414,29 @@
               <div class="p-2 bg-gray-50 rounded dark:bg-gray-700">
                 ⏰ 定时任务 <span class="premium-badge">高级</span>
               </div>
-              <div class="p-2 bg-gray-50 rounded dark:bg-gray-700">
-                👗 千面造型馆 <span class="premium-badge">高级</span>
-              </div>
             </div>
           </div>
           <div class="warn-box">
             <strong>⚠️ 高级功能：</strong
-            >热点雷达、小说连载、短剧剧本、专家赛道、批量生成、定时任务、文案武库、千面造型馆为高级版功能，需高级版+授权。
+            >热点雷达、小说连载、短剧剧本、专家赛道、批量生成、定时任务、文案武库为高级版功能，需高级版+授权。千面造型馆为高级版的隐藏
+            tab，位于专家赛道视图内，受后台开关控制。
+          </div>
+          <div class="card-box mt-3">
+            <p class="text-sm text-gray-500 mb-1"><strong>顶栏入口</strong>（右侧）：</p>
+            <ul class="text-xs text-gray-500 list-disc pl-5 space-y-1">
+              <li>
+                📬 <strong>消息中心</strong>：反馈回复与系统消息双 tab，提交反馈后的官方回执在此。
+              </li>
+              <li>
+                📊
+                <strong>数据中心</strong>：进入「数据洞察中心」，查看创作趋势、质量分布与最近记录。
+              </li>
+              <li>
+                👤
+                <strong>用户中心</strong
+                >（头像）：授权状态、当前版本与升级、资源状态（可手动更新扩展资源）、退出登录与设备名额。
+              </li>
+            </ul>
           </div>
         </section>
       </div>
@@ -493,6 +508,12 @@
               单次覆盖系统级平台设置，<strong>优先级最高</strong>。可选择发布平台、文章格式、目标字数、发布类型（图片消息/普通图文）。详见"单次创作覆盖"章节。
             </p>
           </div>
+          <div class="card-box">
+            <h4 class="font-bold text-gray-800 dark:text-white mb-1">📜 日志</h4>
+            <p class="text-sm text-gray-500">
+              展开生成日志面板，实时查看本次创作的执行进度、模型调用与质量门提示。生成异常时优先在此定位。
+            </p>
+          </div>
         </div>
         <div class="warn-box">
           <strong>⚠️ 重要互斥关系：</strong><br />
@@ -518,7 +539,7 @@
           <span class="text-5xl mr-4 text-gray-300 font-serif">III.</span> 专家赛道
           <span class="premium-badge" style="font-size: 14px; vertical-align: middle">高级</span>
         </h2>
-        <p class="std-text mb-6">17 个垂直领域的专业写作模板，让 AI 像行业专家一样创作。</p>
+        <p class="std-text mb-6">16 个垂直领域的专业写作模板，让 AI 像行业专家一样创作。</p>
         <section class="mb-6">
           <h3 class="text-lg font-bold mb-3 text-gray-800 dark:text-gray-200">如何使用</h3>
           <div class="card-box">
@@ -776,6 +797,9 @@
               <div class="p-1.5 bg-gray-50 rounded dark:bg-gray-700">电台夜话</div>
               <div class="p-1.5 bg-gray-50 rounded dark:bg-gray-700">情感语录</div>
             </div>
+            <p class="text-xs text-gray-400 mt-2">
+              以上为节选，完整 24 个内置场景及分类见应用内「文案武库」。
+            </p>
           </div>
         </section>
         <section class="flex-1">
@@ -1028,8 +1052,8 @@
                 >：跟随系统（根据设置自动生成）、使用固定封面（从图库选择或本地上传）、跳过封面。
               </li>
               <li class="std-list-item">
-                <strong>封面画幅</strong>：支持 2.35:1（微信封面）、16:9、9:16、4:3、3:2、1:1
-                等多种比例。
+                <strong>封面画幅</strong>：支持
+                2.35:1（微信封面）、16:9、9:16、4:3、3:2、2:3、1:1、3:4 等比例。
               </li>
               <li class="std-list-item">
                 <strong>内文配图</strong>：可设最大配图数（1/2/3/5/8/10 张）、视觉风格和数据墨水比。
@@ -1410,7 +1434,7 @@
               <li class="std-list-item">进入 <strong>定时任务</strong>，点击"新建任务"。</li>
               <li class="std-list-item">设置发布时间、数量、生成参数（话题、赛道、模板等）。</li>
               <li class="std-list-item">也可选择"使用已有文章"，直接定时发布，无需重新生成。</li>
-              <li class="std-list-item">任务支持 <strong>启动/暂停/取消/删除</strong> 操作。</li>
+              <li class="std-list-item">任务支持 <strong>开始 / 取消 / 删除</strong> 操作。</li>
             </ol>
           </div>
         </section>
@@ -2079,7 +2103,14 @@ if __name__ == "__main__":
           <div class="card-box">
             <h4 class="font-bold text-gray-800 dark:text-white text-sm">🎨 界面设置</h4>
             <p class="text-xs text-gray-500 mt-1">
-              主题模式（亮色/暗色）、窗口模式（标准/最大化）、网页设计器主题。
+              <strong>外观：</strong
+              >主题模式（亮色/暗色）、窗口模式（标准/最大化）、网页设计器主题。<br /><strong
+                >网络连接：</strong
+              >自动 / 代理优先 / 仅直连；发布失败或手机智能体连不上时优先在此切换。<br /><strong
+                >浏览器占用：</strong
+              >浏览器已被占用时的处理策略（弹窗询问 / 默认行为 / 后台任务行为）。<br /><strong
+                >缓存清理：</strong
+              >资源包缓存 / 旧版本设置状态 / 图片提示词缓存 / 更新检查缓存，排障时可单项清理。
             </p>
           </div>
           <div class="card-box">
@@ -2088,10 +2119,12 @@ if __name__ == "__main__":
               <strong>发布设置：</strong
               >发布平台（多选）、文章格式（HTML/Markdown/TXT）、自动发布开关、格式化发布开关、图片消息开关。<br /><strong
                 >模板设置：</strong
-              >使用模板开关、模板分类、模板选择。<br /><strong>内容增效：</strong
+              >分 HTML 模板 / Markdown 模板 / 图片模板 三类，分别启用、选择分类与具体模板。<br /><strong
+                >内容增效：</strong
               >自媒体爆款滤镜、深度防坑与洞察、人工数据校验占位。<br /><strong>自适应进化：</strong
               >应用稳定参数进化、应用实验性系统守则、AI 深度评分。<br /><strong>生成设置：</strong
-              >搜索数量范围、文章字数范围。
+              >搜索数量（最小/最大）、文章字数（最小/最大）；另外提供“研究写作无证据时自动生成 AI
+              分析稿”、“字数超出目标自动精简”两个开关，默认关闭。
             </p>
           </div>
           <div class="card-box">
@@ -2145,6 +2178,15 @@ if __name__ == "__main__":
             <h4 class="font-bold text-gray-800 dark:text-white text-sm">✨ 创意设置</h4>
             <p class="text-xs text-gray-500 mt-1">
               维度化创意引擎配置：启用开关、创意强度、自动选择维度、最大维度数、兼容性阈值、保持核心信息、实验性组合等。注意：与对标模式互斥。
+            </p>
+          </div>
+          <div class="card-box">
+            <h4 class="font-bold text-gray-800 dark:text-white text-sm">📦 扩展资源与能力包</h4>
+            <p class="text-xs text-gray-500 mt-1">
+              部分能力（高级赛道、深度去 AI
+              模型、图片模板等）以“扩展资源”的形式按需下载，与主程序分离。首次使用或长时间未启动时，若提示“扩展资源暂未更新，请到用户中心更新资源”，打开头像菜单里的“用户中心
+              → 资源状态 → 更新资源”即可补齐；网络受限时先在“界面设置 →
+              网络连接”切换代理模式。核心资源缺失时生成会被阻断，恢复后自动解锁。
             </p>
           </div>
         </div>
