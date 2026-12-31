@@ -369,7 +369,7 @@
             <div class="card-box">
               <strong class="block mb-2 text-gray-800 dark:text-white">🌐 自动热搜</strong>
               <p class="text-sm text-gray-500">
-                不填话题，系统自动抓取全网热点并生成文章。适合追热点、快速产出。
+                不填话题，系统自动汇总全网热点并生成文章。适合追热点、快速产出。
               </p>
             </div>
             <div class="card-box">
@@ -418,14 +418,15 @@
           </div>
           <div class="warn-box">
             <strong>⚠️ 高级功能：</strong
-            >热点雷达、小说连载、短剧剧本、专家赛道、批量生成、定时任务、文案武库为高级版功能，需高级版+授权。千面造型馆为高级版的隐藏
-            tab，位于专家赛道视图内，受后台开关控制。
+            >热点雷达、小说连载、短剧剧本、专家赛道、批量生成、定时任务、文案武库为高级版功能，需高级版+授权。千面造型馆在「专家赛道」页面内可直接进入使用。
           </div>
           <div class="card-box mt-3">
             <p class="text-sm text-gray-500 mb-1"><strong>顶栏入口</strong>（右侧）：</p>
             <ul class="text-xs text-gray-500 list-disc pl-5 space-y-1">
               <li>
-                📬 <strong>消息中心</strong>：反馈回复与系统消息双 tab，提交反馈后的官方回执在此。
+                📬
+                <strong>消息中心</strong
+                >：分“反馈回复”与“系统消息”两项，提交反馈后的官方回执在这里。
               </li>
               <li>
                 📊
@@ -476,12 +477,12 @@
           <div class="card-box">
             <h4 class="font-bold text-gray-800 dark:text-white mb-1">🎯 框架</h4>
             <p class="text-sm text-gray-500">
-              为本次生成选择内容框架，面板内二选一：<strong>专家赛道</strong>（管"写什么领域"，按健康养生、财经投资等领域的专业标准创作）或<strong>文案场景</strong>（管"写成什么形态"，来自文案武库，输出短视频解说/口播/带货等短文案）。两者互斥，详见"专家赛道"与"文案武库"章节。
+              为本次生成选择内容框架，面板内二选一：<strong>专家赛道</strong>（管"写什么领域"，按健康养生、财经投资等领域的专业标准创作）或<strong>文案场景</strong>（管"写成什么形态"，来自文案武库，输出短视频解说/口播/带货等短文案）。两者不能同时启用，详见“专家赛道”与“文案武库”章节。
             </p>
           </div>
           <div class="card-box">
             <h4 class="font-bold text-gray-800 dark:text-white mb-1">
-              📐 对标 <span class="conflict-badge">互斥：维度化创意</span>
+              📐 对标 <span class="conflict-badge">不能同开：维度化创意</span>
             </h4>
             <p class="text-sm text-gray-500">
               提供参考文章，AI
@@ -496,7 +497,7 @@
           </div>
           <div class="card-box">
             <h4 class="font-bold text-gray-800 dark:text-white mb-1">
-              🖼️ 配图 <span class="dep-badge">依赖：配图API</span>
+              🖼️ 配图 <span class="dep-badge">需先配：配图 API</span>
             </h4>
             <p class="text-sm text-gray-500">
               自动为文章生成封面和插图。可设置封面控制（跟随系统/固定封面/跳过）、画幅、内文配图数量和视觉风格。详见"AI配图"章节。
@@ -511,12 +512,12 @@
           <div class="card-box">
             <h4 class="font-bold text-gray-800 dark:text-white mb-1">📜 日志</h4>
             <p class="text-sm text-gray-500">
-              展开生成日志面板，实时查看本次创作的执行进度、模型调用与质量门提示。生成异常时优先在此定位。
+              展开日志面板，实时查看本次创作的进度与细节。生成结果不满意或出错时，第一时间在这里排查。
             </p>
           </div>
         </div>
         <div class="warn-box">
-          <strong>⚠️ 重要互斥关系：</strong><br />
+          <strong>⚠️ 不能同时开启的组合：</strong><br />
           •
           <strong>对标模式</strong
           >与<strong>维度化创意</strong>（系统设置→创意设置）不能同时开启——二者都会深度重写内容，叠加会导致不可预期结果。<br />
@@ -611,7 +612,7 @@
         </h2>
         <p class="std-text mb-5">
           千面造型馆是 AI
-          造型创作与素材资产工作台：从角色、服装、姿势、场景与风格出发，一键生成人物造型大片，并串联素材管理、搭配企划、审片、成品沉淀、发布与写文章。
+          造型创作与素材资产工作台：从角色、服装、姿势、场景与风格出发，一键生成人物造型大片，并串联素材管理、搭配企划、审片、成品入库、发布与写文章。
         </p>
         <section class="mb-5">
           <h3 class="text-lg font-bold mb-3 text-gray-800 dark:text-gray-200">九大造型工作流</h3>
@@ -746,7 +747,7 @@
           >
         </h2>
         <p class="std-text mb-6">
-          短内容文案的场景资产中心：视频解说词、口播稿、电商带货、社交笔记、播客脚本等短文案，在这里一站式整备，点击即跳转创意工坊完成创作。
+          短内容文案的场景资产中心：视频解说词、口播稿、电商带货、社交笔记、播客脚本等短文案，在这里统一备好，点击即跳转创意工坊完成创作。
         </p>
         <section class="mb-6">
           <h3 class="text-lg font-bold mb-3 text-gray-800 dark:text-gray-200">三大创作模式</h3>
@@ -754,14 +755,14 @@
             <div class="card-box">
               <strong class="block text-blue-700 dark:text-blue-400 mb-1">✍️ 原创</strong>
               <p class="text-sm text-gray-500">
-                选场景点"生成"，直达创意工坊，参数自动整备，输入主题即产出纯文本文案。
+                选场景点"生成"，直达创意工坊，参数自动就绪，输入主题即产出纯文本文案。
               </p>
             </div>
             <div class="card-box">
               <strong class="block text-green-700 dark:text-green-400 mb-1">📐 仿写</strong>
               <p class="text-sm text-gray-500">
                 粘贴对标爆款，AI
-                拆解钩子、结构骨架、语言风格与情绪曲线，可以此框架换新主题生成，或沉淀为自己的场景。
+                拆解钩子、结构骨架、语言风格与情绪曲线，可以此框架换新主题生成，也可以存为自己的场景。
               </p>
             </div>
             <div class="card-box">
@@ -809,8 +810,8 @@
           <div class="card-box">
             <ul class="std-list list-disc">
               <li class="std-list-item">
-                <strong>四条生产线</strong>：内置克隆、AI
-                智能创建（一句话需求生成场景卡）、仿写沉淀、Prompt 导入。
+                <strong>四条创建入口</strong>：克隆内置场景、AI
+                智创（一句话需求生成场景卡）、仿写沉淀、Prompt 导入。
               </li>
               <li class="std-list-item">
                 <strong>工坊联动</strong
@@ -824,7 +825,7 @@
           </div>
           <div class="warn-box">
             <strong>⚠️ 注意：</strong
-            >文案场景与专家赛道互斥（场景管"写成什么形态"，赛道管"写什么领域"）。文案武库为高级版功能；短文案按需创作，不接入批量生成与定时任务。
+            >文案场景与专家赛道不能同时启用（场景管"写成什么形态"，赛道管"写什么领域"）。文案武库为高级版功能；短文案按需创作，不参与批量生成与定时任务。
           </div>
         </section>
       </div>
@@ -900,7 +901,7 @@
                 <li class="std-list-item">
                   点击 <strong>"导入链接"</strong>，粘贴微信公众号文章链接
                 </li>
-                <li class="std-list-item">等待系统自动抓取文章内容和样式</li>
+                <li class="std-list-item">等待系统自动提取文章内容和样式</li>
               </ol>
             </div>
           </div>
@@ -1062,8 +1063,8 @@
                 <strong>配图模式</strong>（系统设置中）：自动配图、图库配图、跳过配图。
               </li>
               <li class="std-list-item">
-                <strong>图库配图</strong
-                >：不调用生成模型，直接从资源图库已有图片里挑图（自动配图的降级）。资源图库还没有可用素材时该选项不可选。
+                <strong>图库配图</strong>：不再让 AI
+                生成新图，直接从资源图库已有图片里挑图（作为自动配图不可用时的备选）。资源图库还没有可用素材时该选项不可选。
               </li>
             </ul>
           </div>
@@ -1084,7 +1085,7 @@
                 随机图（按来源标记）不会参与图库自动匹配，不影响「其他」分类里的历史素材。
               </li>
               <li class="std-list-item">
-                <strong>Prompt 中心</strong>：查看和管理图片的 Prompt 模板资源，支持后台同步官方在线
+                <strong>Prompt 中心</strong>：查看和管理图片的 Prompt 模板资源，支持一键同步官方在线
                 Prompt 资源包，同步进度实时可见。
               </li>
               <li class="std-list-item">
@@ -1097,7 +1098,7 @@
           <div class="warn-box">
             <strong>⚠️ 注意：</strong><br />
             • 配图是<strong>可选功能</strong>。不配置配图 API
-            时，只能用随机图（picsum）配图，也可以选择跳过配图。<br />
+            时，只能用随机占位图配图，也可以选择跳过配图。<br />
             • 配图生成消耗 API 额度，建议在实验区调试好 Prompt 后再用于批量配图。<br />
             • 图库配图不卡匹配阈值、不保证题材精确对应，建议先在资源图库积累素材。<br />
             • 推荐使用付费模型（如 Google Nano Banana）获得更好效果，免费模型效果有限。
@@ -1211,7 +1212,7 @@
               </div>
               <div>
                 <strong class="text-green-700">Markdown</strong> —
-                纯文本标记语言，排版由平台渲染。<br /><span class="text-sm text-gray-500"
+                纯文本标记写法，最终排版由目标平台展示。<br /><span class="text-sm text-gray-500"
                   >适合不需要复杂排版的内容。</span
                 >
               </div>
@@ -1306,8 +1307,8 @@
                 <strong>不启用模板时</strong>：输出格式取决于基础设置中的"文章格式"选项。
               </li>
               <li class="std-list-item">
-                <strong>自动降级</strong>：启用模板但目标平台不支持 HTML
-                时，系统会自动降级为纯文本，不使用模板设置。
+                <strong>自动简化</strong>：启用模板但目标平台不支持 HTML
+                时，系统会自动改为纯文本发布，不再应用模板样式。
               </li>
             </ul>
           </div>
@@ -1344,7 +1345,7 @@
                   <strong>配图模式</strong>：AI 提炼文章要点并生成配图，配文建议不超过 300 字。
                 </li>
                 <li class="std-list-item">
-                  <strong>长图模式</strong>：将全文渲染为一张长图截图发布。
+                  <strong>长图模式</strong>：将全文转为一张长图图片发布。
                 </li>
               </ul>
             </div>
@@ -1801,8 +1802,8 @@
               </div>
             </div>
             <p class="text-sm text-gray-500">
-              每次创作后给文章打分，系统会根据累计评分自动优化写作策略——高分偏好被强化，低分模式被规避。开启"AI
-              深度评分"会调用大模型真实打分（消耗 Token），关闭则使用本地快速评分。
+              每次创作后给文章打分，系统会根据累计评分自动优化写作策略——高分偏好被强化，低分模式被规避。开启“AI
+              深度评分”会让大模型真实打分（消耗少量额度），关闭则仅使用本地快速评分。
             </p>
           </div>
         </section>
@@ -1839,7 +1840,7 @@
             </ul>
           </div>
           <div class="warn-box">
-            <strong>⚠️ 互斥提示：</strong
+            <strong>⚠️ 搭配提示：</strong
             >自媒体爆款滤镜和深度防坑可以同时开启，但二者的写作目标不同（一个追求传播力，一个追求严谨性），可能对文章风格产生相互制约的影响。
           </div>
         </section>
@@ -1848,23 +1849,23 @@
           <div class="card-box">
             <ul class="std-list list-disc">
               <li class="std-list-item">
-                <strong>应用稳定参数进化</strong
-                >：允许系统根据累计评分自动微调去AI味强度等数值型配置，使系统越用越贴合您的偏好。
+                <strong>应用稳定参数进化</strong>：允许系统根据您的累计评分自动微调“去 AI
+                味强度”等参数，使系统越用越贴合您的偏好。
               </li>
               <li class="std-list-item">
                 <strong>应用实验性系统守则</strong
                 >：允许系统分析用户评分和建议，自动生成提示词守则来优化后续创作。
               </li>
               <li class="std-list-item">
-                <strong>启用 AI 深度评分</strong>：调用大模型对文章进行真实打分（会消耗
-                Token）。关闭则只使用本地快速评分，不消耗额度但评分精度较低。
+                <strong>启用 AI 深度评分</strong
+                >：让大模型对文章真实打分（会消耗少量额度）。关闭则只使用本地快速评分，不消耗额度但评分精度较低。
               </li>
             </ul>
           </div>
           <div class="info-box">
             <strong>💡 进化机制说明：</strong
             >进化功能依赖于用户评分数据。建议每次创作后给文章打分（在数据洞察中心或文章预览中），评分越多系统优化越精准。开启
-            AI 深度评分能获得更准确的分数，但每次评分会消耗少量 Token。
+            AI 深度评分能获得更准确的分数，但每次评分会消耗少量大模型额度。
           </div>
         </section>
       </div>
@@ -1942,9 +1943,9 @@
         </section>
         <section class="flex-1">
           <div class="warn-box">
-            <strong>⚠️ 注意：</strong>Discord 与 Telegram 在境内必须经代理访问，软件不会回退直连；
-            使用前请先在“界面设置 → 网络连接”配置可用代理。各 IM
-            平台需在对应开放平台完成应用创建后才能获取凭据。
+            <strong>⚠️ 注意：</strong>Discord 与 Telegram
+            在境内必须经代理访问，软件不会自动切回直连； 使用前请先在“界面设置 →
+            网络连接”配置可用代理。各 IM 平台需在对应开放平台完成应用创建后才能获取凭据。
           </div>
         </section>
       </div>
@@ -2177,7 +2178,7 @@ if __name__ == "__main__":
           <div class="card-box">
             <h4 class="font-bold text-gray-800 dark:text-white text-sm">✨ 创意设置</h4>
             <p class="text-xs text-gray-500 mt-1">
-              维度化创意引擎配置：启用开关、创意强度、自动选择维度、最大维度数、兼容性阈值、保持核心信息、实验性组合等。注意：与对标模式互斥。
+              维度化创意配置：启用开关、创意强度、自动选择维度、最大维度数、兼容性阈值、保持核心信息、实验性组合等。注意：不能与“对标模式”同时开启。
             </p>
           </div>
           <div class="card-box">
@@ -2186,7 +2187,7 @@ if __name__ == "__main__":
               部分能力（高级赛道、深度去 AI
               模型、图片模板等）以“扩展资源”的形式按需下载，与主程序分离。首次使用或长时间未启动时，若提示“扩展资源暂未更新，请到用户中心更新资源”，打开头像菜单里的“用户中心
               → 资源状态 → 更新资源”即可补齐；网络受限时先在“界面设置 →
-              网络连接”切换代理模式。核心资源缺失时生成会被阻断，恢复后自动解锁。
+              网络连接”切换代理模式。核心资源缺失时生成会暂停，补齐后自动恢复。
             </p>
           </div>
         </div>
@@ -2235,7 +2236,7 @@ if __name__ == "__main__":
             </h4>
             <p class="text-sm text-gray-500 pl-6">
               知乎、小红书等平台不支持
-              HTML，系统会自动降级为纯文本。如需在这些平台发布，建议关闭模板或使用 Markdown 格式。
+              HTML，系统会自动改为纯文本发布。如需在这些平台发布，建议关闭模板或使用 Markdown 格式。
             </p>
           </div>
           <div>
@@ -2250,7 +2251,7 @@ if __name__ == "__main__":
             <h4 class="font-bold text-gray-800 dark:text-gray-100">Q. AI 配图必须配置吗？</h4>
             <p class="text-sm text-gray-500 pl-6">
               不是必须。不配置配图 API
-              时，系统只能用随机图（picsum）兜底配图，也可以选择跳过配图。配图是可选增强功能。
+              时，系统只能用随机占位图配图，也可以选择跳过配图。配图是可选增强功能。
             </p>
           </div>
           <div>
